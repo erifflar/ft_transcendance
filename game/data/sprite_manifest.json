@@ -1,0 +1,164 @@
+{
+  "Evil-Ryu": {
+    "totalFrames": 109,
+    "sourceFolder": "data/Assets/Evil-Ryu/",
+    "animations": {
+      "idle": [0, 5],
+      "walkForward": [6, 9],
+      "walkBackward": [6, 9],
+      "normalNeutral": [48, 49],
+      "normalDirectional": [38, 39],
+      "specialNeutral": [99, 101],
+      "specialDirectional": [72, 76],
+      "hitstun": null,
+      "blockstun": null,
+      "dashForward": [21, 24],
+      "dashBackward": [25, 25],
+      "ko": null
+    }
+  },
+  "Chun-Li": {
+    "totalFrames": 149,
+    "sourceFolder": "data/Assets/Chun-Li/",
+    "animations": {
+      "idle": [0, 5],
+      "walkForward": [7, 10],
+      "walkBackward": [7, 10],
+      "normalNeutral": [49, 52],
+      "normalDirectional": [65, 66],
+      "specialNeutral": [95, 99],
+      "specialDirectional": [71, 79],
+      "hitstun": [117, 119],
+      "blockstun": [109, 110],
+      "dashForward": [22, 25],
+      "dashBackward": [14, 15],
+      "ko": [117, 123]
+    }
+  },
+  "Haohmaru": {
+    "totalFrames": 113,
+    "sourceFolder": "data/Assets/Haohmaru/",
+    "animations": {
+      "idle": [0, 8],
+      "walkForward": [9, 14],
+      "walkBackward": [9, 14],
+      "normalNeutral": [49, 50],
+      "normalDirectional": [41, 42],
+      "specialNeutral": [67, 70],
+      "specialDirectional": [92, 93],
+      "hitstun": [76, 76],
+      "blockstun": [24, 25],
+      "dashForward": [27, 30],
+      "dashBackward": [17, 17],
+      "ko": [95, 96]
+    }
+  },
+  "M-Bison": {
+    "totalFrames": 87,
+    "sourceFolder": "data/Assets/M-Bison/",
+    "animations": {
+      "idle": [0, 5],
+      "walkForward": [6, 7],
+      "walkBackward": [8, 11],
+      "normalNeutral": [39, 40],
+      "normalDirectional": [46, 47],
+      "specialNeutral": [74, 77],
+      "specialDirectional": [78, 81],
+      "hitstun": [56, 56],
+      "blockstun": [18, 18],
+      "dashForward": [21, 22],
+      "dashBackward": [23, 23],
+      "ko": [58, 62]
+    }
+  },
+  "Mai": {
+    "totalFrames": 122,
+    "sourceFolder": "data/Assets/Mai/",
+    "animations": {
+      "idle": [0, 3],
+      "walkForward": [3, 4],
+      "walkBackward": [3, 4],
+      "normalNeutral": [86, 88],
+      "normalDirectional": [4, 6],
+      "specialNeutral": [50, 55],
+      "specialDirectional": [39, 44],
+      "hitstun": [16, 16],
+      "blockstun": [61, 61],
+      "dashForward": null,
+      "dashBackward": [28, 28],
+      "ko": [22, 24]
+    }
+  },
+  "Sakura": {
+    "totalFrames": 117,
+    "sourceFolder": "data/Assets/Sakura/",
+    "animations": {
+      "idle": [0, 5],
+      "walkForward": [12, 13],
+      "walkBackward": [12, 13],
+      "normalNeutral": [67, 68],
+      "normalDirectional": [52, 54],
+      "specialNeutral": [85, 94],
+      "specialDirectional": [80, 84],
+      "hitstun": [24, 25],
+      "blockstun": [95, 95],
+      "dashForward": [38, 41],
+      "dashBackward": [23, 23],
+      "ko": [26, 31]
+    }
+  },
+  "Shermie": {
+    "totalFrames": 170,
+    "sourceFolder": "data/Assets/Shermie/",
+    "animations": {
+      "idle": [0, 3],
+      "walkForward": [8, 11],
+      "walkBackward": [8, 11],
+      "normalNeutral": [156, 158],
+      "normalDirectional": [65, 66],
+      "specialNeutral": [152, 155],
+      "specialDirectional": [107, 113],
+      "hitstun": [35, 35],
+      "blockstun": [14, 14],
+      "dashForward": [16, 19],
+      "dashBackward": [33, 34],
+      "ko": [27, 32]
+    }
+  },
+  "Terry": {
+    "totalFrames": 134,
+    "sourceFolder": "data/Assets/Terry/",
+    "animations": {
+      "idle": [0, 4],
+      "walkForward": [5, 8],
+      "walkBackward": [5, 8],
+      "normalNeutral": [60, 61],
+      "normalDirectional": [52, 53],
+      "specialNeutral": [92, 96],
+      "specialDirectional": [97, 101],
+      "hitstun": [36, 36],
+      "blockstun": [17, 17],
+      "dashForward": [22, 25],
+      "dashBackward": [21, 21],
+      "ko": [40, 46]
+    }
+  },
+  "Zangief": {
+    "totalFrames": 109,
+    "sourceFolder": "data/Assets/Zangief/",
+    "animations": {
+      "idle": [0, 7],
+      "walkForward": [8, 11],
+      "walkBackward": [8, 11],
+      "normalNeutral": [34, 35],
+      "normalDirectional": [48, 49],
+      "specialNeutral": [80, 81],
+      "specialDirectional": [75, 79],
+      "hitstun": [62, 63],
+      "blockstun": [17, 17],
+      "dashForward": [23, 26],
+      "dashBackward": [13, 13],
+      "ko": [64, 69]
+    }
+  }
+}

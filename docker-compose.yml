@@ -1,0 +1,75 @@
+services:
+  data_base:
+    image: postgres:16
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      POSTGRES_USER: transcendence_user
+      POSTGRES_PASSWORD: transcendence_password
+      POSTGRES_DB: transcendence_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U transcendence_user -d transcendence_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - transcendence_net
+    # Pas de port publié vers l'hôte : seul le backend a besoin d'y accéder,
+    # via le réseau interne Docker (le nom du service fait office de hostname).
+    # Si tu veux quand même t'y connecter depuis ta machine (ex: avec un client
+    # SQL), décommente les 2 lignes ci-dessous :
+    # ports:
+    #   - "5432:5432"
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: transcendence_backend
+    restart: unless-stopped
+    depends_on:
+      data_base:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql://transcendence_user:transcendence_password@data_base:5432/transcendence_db?schema=public
+      JWT_SECRET: ${JWT_SECRET}
+      NODE_ENV: production
+    networks:
+      - transcendence_net
+    volumes:
+      - ./backend/app:/app
+    ports:
+      - "3000:3000"
+      - "5555:5555"
+    # Pas de port publié : le frontend (nginx) fait office de reverse-proxy
+    # vers backend:3000 en interne. Rien n'accède au backend directement.
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: ${VITE_API_URL:-/api}
+    container_name: transcendence_frontend
+    restart: unless-stopped
+    env_file:
+      - .env
+    depends_on:
+      - backend
+    ports:
+      - "5173:5173"
+    networks:
+      - transcendence_net
+    volumes:
+      - "./frontend/app:/app"
+
+networks:
+  transcendence_net:
+    driver: bridge
