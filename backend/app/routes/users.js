@@ -3,73 +3,66 @@ import bcrypt from 'bcrypt'
 
 export default async function userRoutes(fastify, opts) {
 
-  fastify.get('/', async (request, reply) => {
-    const users = await prisma.user.findMany()
-    const safe_users = users.map(user => {
-      return {
-        id: user.id,
-        email: user.email,
-        username: user.username
-      };
-    });
-    return safe_users
-  })
-
-  fastify.get('/:id', async (request, reply) => {
-    const { id } = request.params;
-
-    const user = await prisma.user.findUnique({where : { id: Number(id)}})
-      return {
-        id: user.id,
-        username: user.username
-      };
-    return safe_users
-  })
-
-  fastify.put('/:id', async (request, reply) => {
-    const { id } = request.params;
-    const { email, password } = request.body;
-    const hashpwd = await bcrypt.hash(password, 10)
-
-    try {
-      const update_user = await prisma.user.update({
-        where: { id : Number(id) },
-        data: {
-          email: email,
-          password: hashpwd
-        }
-      }
-      ) 
-      reply.code(201)
-      return {id : id, email: email}
-    } catch (error) {
-      return reply.code(404).send({error: "User not found"})
-    }
-    
-  })
-
-  fastify.delete('/:id', async (request, reply) => {
-    const { id } = request.params;
-
-    try {
-      const delete_user = await prisma.user.delete(
-        {
-          where: { id : Number(id)},
-        }
-      )
-      return reply.code(200).send({ 
-        message: "User has been deleted",
-        id: id 
-      });
-    } catch (error) {
-        return error
-    }
-  })
-
-  fastify.get('/:id/status', { preHandler: [fastify.authenticate]} , async (request, reply) => {
-    const { id } = request.params;
-    const user = await prisma.user.findUnique({where : { id: Number(id)}})
-    reply.code(200)
-    return { id: id, status: user.status }
+  fastify.get('/', { preHandler: [fastify.authenticate] }, async (request, reply) => {
+    const users = await prisma.user.findMany({
+      select: { id: true, username: true, status: true }
     })
+    return users
+  })
+
+  fastify.get('/:id', { preHandler: [fastify.authenticate] }, async (request, reply) => {
+    const user = await prisma.user.findUnique({
+      where: { id: Number(request.params.id) },
+      select: { id: true, username: true, status: true }
+    })
+    if (!user) return reply.code(404).send({ error: "User not found" })
+    return user
+  })
+
+  fastify.put('/:id', { preHandler: [fastify.authenticate] }, async (request, reply) => {
+    const id = Number(request.params.id)
+    if (request.user.id !== id) return reply.code(403).send({ error: "Forbidden" })
+
+    const { email, password, currentPassword } = request.body ?? {}
+    const data = {}
+
+    if (email) {
+      const taken = await prisma.user.findUnique({ where: { email } })
+      if (taken && taken.id !== id) return reply.code(409).send({ error: "Email already used" })
+      data.email = email
+    }
+
+    if (password) {
+      if (!currentPassword) return reply.code(400).send({ error: "Current password required" })
+      const me = await prisma.user.findUnique({ where: { id } })
+      if (!me || !(await bcrypt.compare(currentPassword, me.password))) {
+        return reply.code(401).send({ error: "Email or password incorrect" })
+      }
+      if (password.length < 8) return reply.code(400).send({ error: "Password too short" })
+      data.password = await bcrypt.hash(password, 10)
+    }
+
+    if (Object.keys(data).length === 0) {
+      return reply.code(400).send({ error: "Nothing to update" })
+    }
+
+    const updated = await prisma.user.update({ where: { id }, data })
+    return { id: updated.id, email: updated.email }
+  })
+
+  fastify.delete('/:id', { preHandler: [fastify.authenticate] }, async (request, reply) => {
+    const id = Number(request.params.id)
+    if (request.user.id !== id) return reply.code(403).send({ error: "Forbidden" })
+    await prisma.user.delete({ where: { id } })
+    return reply.code(200).send({ message: "User has been deleted", id })
+  })
+
+  fastify.get('/:id/status', { preHandler: [fastify.authenticate] }, async (request, reply) => {
+    const user = await prisma.user.findUnique({
+      where: { id: Number(request.params.id) },
+      select: { id: true, status: true }
+    })
+    if (!user) return reply.code(404).send({ error: "User not found" })
+    return user
+  })
 }
